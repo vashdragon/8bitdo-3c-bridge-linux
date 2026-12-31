@@ -95,7 +95,20 @@ Hiding works by adding one setting to the way Steam starts. It covers Steam's me
 | An extra button ignores its binding | Clear its Square mapping on the controller |
 | No tray icon | Some GNOME systems have no tray. The app still works, but closing its window quits it |
 
-To see the app's log: `journalctl --user -u 3c-bridge` if it opened by itself, or start it from a terminal.
+### Error messages
+
+If you're reporting a problem, include any error messages:
+
+1. Quit the app from its tray icon.
+2. Start it from a terminal, so its messages show up there:
+
+   ```
+   ~/.local/share/3c-bridge/runtime/bin/python3 -Es ~/.local/share/3c-bridge/app/3c-app.py
+   ```
+
+3. Repeat what went wrong, then copy what the terminal shows.
+
+If the problem only happens when the controller launches the app, use `journalctl --user -u 3c-bridge` instead. That shows the messages from those launches.
 
 ## Uninstall
 
