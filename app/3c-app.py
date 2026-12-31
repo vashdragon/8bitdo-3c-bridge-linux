@@ -894,7 +894,6 @@ class Window(QWidget):
         self.profile_menu = self.menu.addMenu("Profile")
         self.profile_group = None
         for text, slot in (("Show", self.bring_back),
-                           ("Send test notification", self.test_notification),
                            ("Quit", self.ask_quit)):
             act = QAction(text, self.menu)
             act.triggered.connect(slot)
@@ -1308,9 +1307,6 @@ class Window(QWidget):
     def notify(self, title, text, urgent=False):
         kind = QSystemTrayIcon.MessageIcon
         self.tray.showMessage(title, text, kind.Critical if urgent else kind.Warning, 8000)
-
-    def test_notification(self, *_):
-        self.notify("3C+ battery low (test)", "This is only a test. 20% left would look like this.")
 
     def refresh(self):
         if self.error:

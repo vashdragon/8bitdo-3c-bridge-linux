@@ -155,7 +155,12 @@ def answer(text):
     QTest.mouseClick(w.panel.content.buttons[text], a.Qt.MouseButton.LeftButton)
 
 
-window(); w.start_edit()
+window()
+check("tray menu", [x.text() for x in w.menu.actions()], ["Profile", "Show", "Quit"])
+w.warn_battery(20)
+check("battery warning", told, ["3C+ battery low"])
+told.clear()
+w.start_edit()
 soon(20, lambda: w.edit_control("A"))
 soon(80, lambda: (w.choose(two), w.step(1), top().pick_pad("A"), top().pick_pad("B"), top().accept()))
 QTest.qWait(200)
