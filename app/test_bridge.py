@@ -156,7 +156,7 @@ def answer(text):
 
 
 window()
-check("tray menu", [x.text() for x in w.menu.actions()], ["Profile", "Show", "Quit"])
+check("tray menu", [x.text().strip() for x in w.menu.actions()], ["Profile", "Show", "Quit"])
 w.warn_battery(20)
 check("battery warning", told, ["3C+ battery low"])
 told.clear()

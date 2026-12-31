@@ -891,7 +891,9 @@ class Window(QWidget):
 
         self.tray = QSystemTrayIcon(self.icons[False], self)
         self.menu = QMenu()
-        self.profile_menu = self.menu.addMenu("Profile")
+        # KDE draws this menu itself, and in a narrow one the arrow runs into the label.
+        # The spaces are the non-breaking kind: invisible, but they count as width.
+        self.profile_menu = self.menu.addMenu("Profile" + "\u00a0" * 8)
         self.profile_group = None
         for text, slot in (("Show", self.bring_back),
                            ("Quit", self.ask_quit)):
