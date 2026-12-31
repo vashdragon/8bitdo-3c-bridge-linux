@@ -116,7 +116,7 @@ If the problem only happens when the controller launches the app, use `journalct
 ~/.local/share/3c-bridge/uninstall.sh
 ```
 
-It asks before deleting your profiles.
+It asks before deleting your profiles, and undoes the change to how Steam starts. If you had the plain 3C+ hidden, restart Steam to see the controller there again.
 
 ## How it works
 

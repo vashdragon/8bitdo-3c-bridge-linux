@@ -19,7 +19,9 @@ if app_open; then
 fi
 rm -f "$APPS/3c-bridge.desktop" "$CONFIG/autostart/3c-bridge.desktop" "$CONFIG/systemd/user/3c-bridge.service"
 command -v systemctl >/dev/null && systemctl --user daemon-reload 2>/dev/null || true
-"$DEST/runtime/bin/python3" -Es -B "$DEST/app/bridge_steam.py" show >/dev/null ||
+steam() { "$DEST/runtime/bin/python3" -Es -B "$DEST/app/bridge_steam.py" "$1"; }
+WAS=$(steam state || true)
+steam show >/dev/null ||
     echo "Steam's setting could not be undone. See $APPS/steam.desktop"
 if [ -e "$RULE" ]; then
     if yes "Remove the auto-launch rule? (needs sudo)"; then
@@ -33,3 +35,4 @@ if [ -d "$CONFIG/3c-bridge" ]; then
 fi
 rm -rf "$DEST"
 echo "3C+ Bridge is removed."
+if [ "$WAS" = hidden ]; then echo "Restart Steam to see the controller there again."; fi
