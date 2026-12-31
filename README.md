@@ -2,6 +2,13 @@
 
 Makes the four extra buttons on the **8BitDo Ultimate 3C+ Wireless** controller (L4, R4 and the two back paddles) work as separate buttons on Linux, with rumble.
 
+> [!IMPORTANT]
+> **Steam may support this controller by itself soon.** SDL, the controller library Steam uses, [added the Ultimate 3C+](https://github.com/libsdl-org/SDL/commit/32bf2920d2) on December 16, 2026, including the extra buttons and rumble over Bluetooth. As of December 30, 2026, Steam doesn't include it yet.
+>
+> - **You may only need this app for a while.** Once Steam has that support, the extra buttons and rumble should work in Steam without it. Profiles you can switch from the controller, desktop control and games outside Steam would still be reasons to use it.
+> - **This app may need an update when that happens.** Until then, keep **Hide the plain 3C+ from Steam** turned on while you use it. Otherwise a newer Steam could read the controller directly as well, and see every press twice.
+> - **To go back to plain Steam support,** uninstall the app, or turn that setting off and quit the app. Then restart Steam.
+
 ![3C+ Bridge showing a profile with custom buttons](docs/main.png)
 
 Out of the box, Linux and Steam see the 3C+ as a basic Xbox-style controller, so the extra buttons can only copy other buttons. Over Bluetooth it does send all four separately, but Steam doesn't recognize them and rumble doesn't work. This app reads the controller over Bluetooth and presents it to your games as an Xbox Elite 2, a controller Steam already supports.
