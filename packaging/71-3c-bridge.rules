@@ -1,0 +1,2 @@
+# Opens 3C+ Bridge when the 8BitDo Ultimate 3C+ connects over Bluetooth.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="2dc8", ATTRS{id/product}=="2067", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="3c-bridge.service"
